@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InterviewPro - Smart Interview Practice Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      min-height: 100vh;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* Animated Background */
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(20, 184, 166, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Auth Screen */
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-wrapper {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .auth-hero {
+      flex: 1;
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .auth-hero {
+        display: block;
+      }
+    }
+
+    .auth-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #14b8a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .auth-hero p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .features-list {
+      list-style: none;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: #cbd5e1;
+    }
+
+    .features-list .icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(56, 189, 248, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .auth-card {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .auth-logo .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.8rem;
+    }
+
+    .auth-logo h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .auth-logo p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 25px;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: #64748b;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .auth-tab.active {
+      color: #f8fafc;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: rgba(15, 23, 42, 0.5);
+      color: #f8fafc;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input::placeholder {
+      color: #475569;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .saved-accounts {
+      margin-bottom: 20px;
+    }
+
+    .saved-accounts-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .saved-account-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 2px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .saved-account-item:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .saved-account-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .saved-account-info {
+      flex: 1;
+    }
+
+    .saved-account-name {
+      font-weight: 600;
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .saved-account-email {
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    .saved-account-remove {
+      color: #64748b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      font-size: 1.2rem;
+      line-height: 1;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .saved-account-item:hover .saved-account-remove {
+      opacity: 1;
+    }
+
+    .saved-account-remove:hover {
+      color: #ef4444;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: #475569;
+      font-size: 0.85rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .auth-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .auth-success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.2);
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #94a3b8;
+      padding: 10px 16px;
+    }
+
+    .btn-ghost:hover {
+      color: #f8fafc;
+      background: rgba(148, 163, 184, 0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 30px;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .header-logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .user-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: rgba(30, 41, 59, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 8px;
+      min-width: 200px;
+      display: none;
+      z-index: 100;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(148, 163, 184, 0.1);
+      color: #f8fafc;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.1);
+      margin: 8px 0;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero-section h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero-section p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Role Selection */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .section-title .step-badge {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      margin-top: 30px;
+    }
+
+    .category-icon {
+      font-size: 1.2rem;
+    }
+
+    .category-label {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .role-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 2px solid rgba(148, 163, 184, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .role-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .role-card:hover::before {
+      opacity: 1;
+    }
+
+    .role-card.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .role-card.selected::before {
+      opacity: 1;
+    }
+
+    .role-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .role-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .role-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(56, 189, 248, 0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .fresher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .role-card h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .role-card p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .role-questions-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    /* Interview Session */
+    .interview-container {
+      display: none;
+    }
+
+    .interview-container.active {
+      display: block;
+    }
+
+    .interview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .interview-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .interview-role-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    .interview-role-badge .icon {
+      font-size: 1.3rem;
+    }
+
+    .interview-role-badge span {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .progress-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+    }
+
+    .progress-dot {
+      width: 36px;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .progress-dot.current {
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .progress-dot.completed-good {
+      background: #22c55e;
+    }
+
+    .progress-dot.completed-improve {
+      background: #eab308;
+    }
+
+    .progress-dot.completed-unclear {
+      background: #ef4444;
+    }
+
+    .progress-text {
+      color: #64748b;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .question-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 20px;
+    }
+
+    .question-number {
+      color: #38bdf8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .tip-box {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .tip-box .tip-icon {
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .tip-box strong {
+      color: #fcd34d;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tip-box p {
+      color: #fef3c7;
+      font-size: 0.95rem;
+    }
+
+    .answer-area {
+      width: 100%;
+      min-height: 180px;
+      padding: 20px;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: rgba(15, 23, 42, 0.5);
+      color: #f8fafc;
+      resize: vertical;
+      transition: all 0.3s ease;
+      line-height: 1.6;
+    }
+
+    .answer-area::placeholder {
+      color: #475569;
+    }
+
+    .answer-area:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .answer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Feedback */
+    .feedback-box {
+      padding: 24px;
+      border-radius: 16px;
+      margin-top: 24px;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback-good {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .feedback-good h4 {
+      color: #4ade80;
+    }
+
+    .feedback-improve {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .feedback-improve h4 {
+      color: #fcd34d;
+    }
+
+    .feedback-unclear {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .feedback-unclear h4 {
+      color: #f87171;
+    }
+
+    .feedback-box h4 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback-box p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .encouragement {
+      font-style: italic;
+      color: #a78bfa;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .suggested-answer {
+      background: rgba(15, 23, 42, 0.4);
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+
+    .suggested-answer h5 {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suggested-answer p {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Navigation */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .question-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.5);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #64748b;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-dot:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+    }
+
+    .question-dot.current {
+      border-color: #38bdf8;
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .question-dot.answered-good {
+      border-color: #22c55e;
+      color: #22c55e;
+    }
+
+    .question-dot.answered-improve {
+      border-color: #eab308;
+      color: #eab308;
+    }
+
+    .question-dot.answered-unclear {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+
+    /* Results */
+    .results-container {
+      display: none;
+    }
+
+    .results-container.active {
+      display: block;
+    }
+
+    .results-card {
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .results-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2.5rem;
+    }
+
+    .results-card h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .results-card > p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+
+    .score-display {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .score-item {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .score-circle.good {
+      background: rgba(34, 197, 94, 0.2);
+      border: 3px solid #22c55e;
+      color: #4ade80;
+    }
+
+    .score-circle.improve {
+      background: rgba(234, 179, 8, 0.2);
+      border: 3px solid #eab308;
+      color: #fcd34d;
+    }
+
+    .score-circle.unclear {
+      background: rgba(239, 68, 68, 0.2);
+      border: 3px solid #ef4444;
+      color: #f87171;
+    }
+
+    .score-label {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .results-summary {
+      background: rgba(15, 23, 42, 0.4);
+      padding: 24px;
+      border-radius: 16px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .results-summary h4 {
+      margin-bottom: 18px;
+      color: #f8fafc;
+      font-size: 1.1rem;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-question {
+      flex: 1;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      padding-right: 16px;
+    }
+
+    .result-status {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .result-status.good {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .result-status.improve {
+      background: rgba(234, 179, 8, 0.2);
+      color: #fcd34d;
+    }
+
+    .result-status.unclear {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section h2 {
+        font-size: 1.8rem;
+      }
+
+      .question-text {
+        font-size: 1.25rem;
+      }
+
+      .roles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-display {
+        gap: 24px;
+      }
+
+      .auth-card {
+        padding: 28px;
+      }
+
+      .question-card {
+        padding: 24px;
+      }
+
+      .results-card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <!-- Auth Screen -->
+  <div class="auth-container" id="authScreen">
+    <div class="auth-wrapper">
+      <div class="auth-hero">
+        <h1>Master Your Next Interview</h1>
+        <p>Practice with role-specific questions, get instant feedback, and build confidence for your dream job.</p>
+        <ul class="features-list">
+          <li>
+            <span class="icon">&#128188;</span>
+            <span>9 curated job roles including fresher-friendly options</span>
+          </li>
+          <li>
+            <span class="icon">&#128172;</span>
+            <span>45+ real interview questions from top companies</span>
+          </li>
+          <li>
+            <span class="icon">&#9989;</span>
+            <span>Instant feedback with sample answers to learn from</span>
+          </li>
+          <li>
+            <span class="icon">&#128640;</span>
+            <span>Track your progress and improve over time</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-icon">&#128188;</div>
+          <h2>InterviewPro</h2>
+          <p>Sign in to start practicing</p>
+        </div>
+
+        <div class="auth-error" id="authError"></div>
+        <div class="auth-success" id="authSuccess"></div>
+
+        <!-- Saved Accounts -->
+        <div class="saved-accounts" id="savedAccountsSection" style="display: none;">
+          <div class="saved-accounts-label">
+            <span>&#128100;</span> Saved accounts
+          </div>
+          <div id="savedAccountsList"></div>
+          <div class="divider">or sign in with email</div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="showAuthForm('login')">Login</button>
+          <button class="auth-tab" onclick="showAuthForm('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Create a password (min 6 characters)" minlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="container hidden" id="mainApp">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <div class="logo-icon">&#128188;</div>
+        <h1>InterviewPro</h1>
+      </div>
+      <div class="user-menu">
+        <div class="user-dropdown">
+          <div class="user-avatar" id="userAvatar" onclick="toggleDropdown()">JD</div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-item" style="pointer-events: none;">
+              <span>&#128100;</span>
+              <span id="dropdownUserName">John Doe</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" onclick="handleLogout()">
+              <span>&#128682;</span>
+              <span>Sign Out</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Role Selection Screen -->
+    <div id="roleSelection">
+      <div class="hero-section">
+        <span class="hero-badge">
+          <span>&#9733;</span> Free Practice Tool
+        </span>
+        <h2>Practice Makes Perfect</h2>
+        <p>Select a role below to start practicing with curated interview questions and get instant feedback on your answers.</p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Job Roles</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">45+</div>
+            <div class="stat-label">Questions</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Free</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-badge">1</span>
+          Select Your Target Role
+        </div>
+      </div>
+
+      <div class="category-header">
+        <span class="category-icon">&#128187;</span>
+        <span class="category-label">Technical Roles</span>
+      </div>
+      <div class="roles-grid" id="technicalRoles"></div>
+
+      <div class="category-header">
+        <span class="category-icon">&#128188;</span>
+        <span class="category-label">Non-Technical Roles</span>
+      </div>
+      <div class="roles-grid" id="nonTechnicalRoles"></div>
+
+      <div class="category-header">
+        <span class="category-icon">&#127891;</span>
+        <span class="category-label">Fresher-Friendly Roles</span>
+      </div>
+      <div class="roles-grid" id="fresherRoles"></div>
+
+      <div class="btn-group" style="justify-content: center; margin-top: 40px;">
+        <button class="btn btn-primary" id="startBtn" disabled style="padding: 16px 40px; font-size: 1.05rem;">
+          <span>&#128640;</span> Start Practice Session
+        </button>
+      </div>
+    </div>
+
+    <!-- Interview Session -->
+    <div class="interview-container" id="interviewSession">
+      <div class="interview-header">
+        <div class="interview-info">
+          <button class="btn btn-ghost" onclick="goBackToRoles()">
+            <span>&#8592;</span> Change Role
+          </button>
+          <div class="interview-role-badge">
+            <span class="icon" id="currentRoleIcon">&#128187;</span>
+            <span id="currentRoleName">Software Engineer</span>
+          </div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+          <span class="progress-text" id="progressText">1 of 5</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-number" id="questionNumber">Question 1</div>
+        <div class="question-text" id="questionText"></div>
+
+        <div class="tip-box">
+          <span class="tip-icon">&#128161;</span>
+          <div>
+            <strong>Pro Tip</strong>
+            <p id="questionTip"></p>
+          </div>
+        </div>
+
+        <textarea class="answer-area" id="answerInput" placeholder="Type your answer here... Be specific and use examples where possible."></textarea>
+        <div class="answer-meta">
+          <span><span id="charCount">0</span> characters</span>
+          <span>Aim for 100+ words for a complete answer</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="submitBtn">
+            <span>&#10003;</span> Submit Answer
+          </button>
+          <button class="btn btn-secondary" id="retryBtn" style="display: none;">
+            <span>&#8635;</span> Try Again
+          </button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <h4 id="feedbackTitle"></h4>
+          <p id="feedbackText"></p>
+          <p class="encouragement" id="encouragementText"></p>
+          <div class="suggested-answer" id="suggestedAnswer" style="display: none;">
+            <h5><span>&#128218;</span> Sample Answer to Learn From</h5>
+            <p id="sampleAnswerText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" id="prevBtn">
+          <span>&#8592;</span> Previous
+        </button>
+        <div class="question-dots" id="questionDots"></div>
+        <button class="btn btn-secondary" id="nextBtn">
+          Next <span>&#8594;</span>
+        </button>
+      </div>
+
+      <div style="margin-top: 24px; text-align: center;">
+        <button class="btn btn-primary" id="finishBtn" style="padding: 14px 32px;">
+          <span>&#127942;</span> Finish & See Results
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div class="results-container" id="resultsScreen">
+      <div class="results-card">
+        <div class="results-icon">&#127942;</div>
+        <h2>Practice Complete!</h2>
+        <p>Great job completing your interview practice session</p>
+
+        <div class="score-display">
+          <div class="score-item">
+            <div class="score-circle good" id="goodCount">0</div>
+            <div class="score-label">Good Answers</div>
+          </div>
+          <div class="score-item">
+            <div class="score-circle improve" id="improveCount">0</div>
+            <div class="score-label">Need Improvement</div>
+          </div>
+          <div class="score-item">
+            <div class="score-circle unclear" id="unclearCount">0</div>
+            <div class="score-label">Unclear</div>
+          </div>
+        </div>
+
+        <div class="results-summary" id="resultsSummary">
+          <h4>Question Summary</h4>
+        </div>
+
+        <div class="btn-group" style="justify-content: center;">
+          <button class="btn btn-secondary" id="reviewBtn">
+            <span>&#128270;</span> Review Answers
+          </button>
+          <button class="btn btn-primary" id="restartBtn">
+            <span>&#128640;</span> Practice Another Role
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Encouraging messages
+    const encouragements = {
+      good: [
+        "Excellent work! You clearly understand this topic well. You're interview-ready!",
+        "Impressive answer! This shows great depth of knowledge. Keep it up!",
+        "Wonderful response! Interviewers will love this kind of detailed answer.",
+        "You nailed it! This demonstrates exactly the expertise employers are looking for.",
+        "Fantastic! Your answer is clear, specific, and well-structured. Great job!"
+      ],
+      improve: [
+        "Good foundation! Adding a specific example would make this even stronger.",
+        "You're on the right track! A bit more detail will really make your answer shine.",
+        "Nice start! Consider expanding on the 'how' and 'why' to level up your response.",
+        "Promising answer! Try adding a real-world scenario to make it more compelling.",
+        "You've got the basics! Check the sample answer below for ideas to enhance it."
+      ],
+      unclear: [
+        "Don't worry - every expert started somewhere! Check the sample answer for guidance.",
+        "This is part of the learning process! Review the example and try again.",
+        "Keep practicing! The sample answer below will help you structure your thoughts.",
+        "No problem at all! Use the suggested answer as a template for your next attempt.",
+        "Learning in progress! Take a look at the example - you'll get this with practice!"
+      ]
+    };
+
+    // Interview Data
+    const interviewData = {
+      "software-engineer": {
+        title: "Software Engineer",
+        description: "Full-stack development, system design, and coding best practices",
+        category: "technical",
+        icon: "&#128187;",
+        questions: [
+          {
+            question: "Tell me about yourself and your programming background.",
+            tip: "Focus on your technical skills, relevant projects, and what excites you about software development. Keep it to 2-3 minutes.",
+            keywords: ["programming", "projects", "skills", "experience", "technology", "development", "code", "learning", "languages", "frameworks", "backend", "frontend"],
+            sampleAnswer: "I'm a software developer passionate about building scalable web applications. I have experience with JavaScript, Python, and React, and have built projects including a real-time chat application and an e-commerce platform. I enjoy solving complex problems and writing clean, maintainable code. I stay current through open-source contributions and technical blogs."
+          },
+          {
+            question: "Explain the difference between REST and GraphQL APIs. When would you choose each?",
+            tip: "Compare their architectures, discuss pros/cons, and give practical use cases for each approach.",
+            keywords: ["rest", "graphql", "api", "endpoint", "query", "mutation", "overfetching", "underfetching", "schema", "flexible", "caching"],
+            sampleAnswer: "REST uses multiple endpoints with fixed data structures - GET /users returns all user fields. GraphQL uses one endpoint where clients specify exactly what data they need, solving overfetching. REST is simpler with better caching support, ideal for public APIs. GraphQL shines when clients need flexible data access, like mobile apps needing different data than web apps. I'd choose REST for simple CRUD APIs and GraphQL for complex data requirements."
+          },
+          {
+            question: "How would you optimize a slow-loading web page? Walk me through your approach.",
+            tip: "Cover both frontend and backend optimizations. Mention tools for measuring performance.",
+            keywords: ["performance", "optimize", "cache", "lazy", "minify", "compress", "cdn", "images", "bundle", "lighthouse", "webp", "code-splitting"],
+            sampleAnswer: "First, I'd audit with Lighthouse to identify bottlenecks. Frontend optimizations: minify and bundle JS/CSS, implement code-splitting, lazy load images below the fold, use modern formats like WebP, and defer non-critical scripts. Backend: add Redis caching, optimize database queries with proper indexing, use a CDN for static assets. I'd also implement browser caching headers and consider server-side rendering for critical content."
+          },
+          {
+            question: "What is your approach to writing testable code and what testing strategies do you use?",
+            tip: "Discuss the testing pyramid, different test types, and how you structure code for testability.",
+            keywords: ["test", "unit", "integration", "mock", "tdd", "coverage", "jest", "dependency", "injection", "isolate", "e2e"],
+            sampleAnswer: "I write testable code through dependency injection, single responsibility functions, and separating business logic from I/O. I follow the testing pyramid: many unit tests for individual functions, integration tests for component interactions, and few E2E tests for critical user flows. I use Jest for JavaScript with mocking for external dependencies. While not strict TDD, I often write tests alongside code. I aim for meaningful coverage, not just high percentages."
+          },
+          {
+            question: "Explain how you would design a URL shortening service like bit.ly.",
+            tip: "Think about database design, unique ID generation, scalability, and handling edge cases.",
+            keywords: ["database", "hash", "encode", "redirect", "scale", "cache", "collision", "unique", "base62", "sharding", "analytics"],
+            sampleAnswer: "Core components: A key-value store (Redis for speed, with persistent backup) mapping short codes to URLs. For generating codes, I'd use base62 encoding of auto-incrementing IDs for predictability, or a hash function with collision handling. The API receives a URL, generates a unique code, stores the mapping, and returns the short URL. Redirects use 301/302 responses. For scale: Redis caching, database sharding by code prefix, and rate limiting. I'd add analytics tracking for clicks, referrers, and geographic data."
+          }
+        ]
+      },
+      "data-analyst": {
+        title: "Data Analyst",
+        description: "Data analysis, SQL, visualization, and statistical insights",
+        category: "technical",
+        icon: "&#128202;",
+        questions: [
+          {
+            question: "Describe your experience with data analysis tools and techniques.",
+            tip: "Mention specific tools (Excel, SQL, Python, Tableau) with examples of how you've used them.",
+            keywords: ["excel", "sql", "python", "visualization", "analysis", "tableau", "data", "statistics", "pandas", "queries", "dashboard"],
+            sampleAnswer: "I work extensively with SQL for data extraction and complex joins across large datasets. I use Python with pandas for data cleaning and analysis, and matplotlib/seaborn for visualization. For business reporting, I build interactive Tableau dashboards. I'm proficient in statistical analysis including regression, hypothesis testing, and trend analysis. Recently, I analyzed customer churn data using these tools, identifying key factors that reduced churn by 15%."
+          },
+          {
+            question: "How would you handle missing or incomplete data in a dataset?",
+            tip: "Discuss different approaches (deletion, imputation, flagging) and when to use each.",
+            keywords: ["missing", "impute", "clean", "null", "mean", "median", "delete", "interpolate", "validate", "analysis", "bias"],
+            sampleAnswer: "First, I investigate why data is missing - is it random (MCAR), systematic (MAR), or informative (MNAR)? For random small gaps, mean/median imputation works for numerical data; mode or 'Unknown' category for categorical. For time series, I use interpolation. If missingness is informative, I flag it as a separate category. With significant missing data, I might exclude records but document the decision and assess potential bias. I always check how my handling method might affect conclusions."
+          },
+          {
+            question: "Explain the difference between correlation and causation with a practical example.",
+            tip: "Use a clear, memorable example and explain why the distinction matters for business decisions.",
+            keywords: ["correlation", "causation", "relationship", "variable", "experiment", "confounding", "statistical", "cause", "effect", "controlled"],
+            sampleAnswer: "Correlation means two variables move together; causation means one actually causes the other. Classic example: ice cream sales and drowning incidents correlate - both increase in summer. But ice cream doesn't cause drowning; temperature is the confounding variable. In business: our data showed customers who used live chat had higher lifetime value. Correlation, not causation - engaged customers seek chat AND spend more. To prove causation, we'd need controlled experiments. I always remind stakeholders that correlation insights need validation before major decisions."
+          },
+          {
+            question: "Write a SQL query to find the top 5 customers by total order value in the last 12 months.",
+            tip: "Show your SQL skills with proper syntax, joins, aggregation, and date filtering.",
+            keywords: ["sql", "query", "select", "join", "group", "order", "sum", "top", "aggregate", "limit", "where", "date"],
+            sampleAnswer: "SELECT c.customer_id, c.customer_name, SUM(o.order_value) AS total_value FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_date >= DATE_SUB(CURRENT_DATE, INTERVAL 12 MONTH) GROUP BY c.customer_id, c.customer_name ORDER BY total_value DESC LIMIT 5; This joins customers and orders, filters to the last 12 months, aggregates order values by customer, sorts descending, and returns the top 5. I'd add indexes on customer_id and order_date for performance."
+          },
+          {
+            question: "How would you explain a complex data finding to a non-technical stakeholder?",
+            tip: "Focus on simplification, visualization, storytelling, and connecting to business impact.",
+            keywords: ["simple", "visual", "story", "business", "impact", "clear", "audience", "actionable", "charts", "analogy"],
+            sampleAnswer: "I focus on business impact, not technical details. I structure it as a story: here's the problem we investigated, here's what we found, here's what it means for you. I use simple visuals - one clear chart is better than five complex ones. I avoid jargon and use relatable analogies. For a churn analysis, instead of 'logistic regression coefficients,' I'd say 'customers inactive for 30+ days are 3x more likely to cancel.' I end with clear, actionable recommendations and prepare backup details for follow-up questions."
+          }
+        ]
+      },
+      "product-manager": {
+        title: "Product Manager",
+        description: "Product strategy, roadmap planning, and cross-functional leadership",
+        category: "technical",
+        icon: "&#127919;",
+        questions: [
+          {
+            question: "How do you prioritize features when you have limited resources?",
+            tip: "Mention frameworks like RICE, MoSCoW, or value vs effort. Explain how you involve stakeholders.",
+            keywords: ["prioritize", "impact", "effort", "users", "value", "data", "stakeholders", "framework", "rice", "moscow", "tradeoff"],
+            sampleAnswer: "I use the RICE framework: Reach (how many users affected), Impact (how much it helps them), Confidence (how sure we are), divided by Effort. I gather input from customers, sales, and support to understand pain points and opportunities. I validate with data where possible - usage metrics, survey results, competitive analysis. I create a value vs effort matrix to visualize tradeoffs and communicate priorities transparently to stakeholders with clear reasoning. The key is making decisions that maximize user and business value within constraints."
+          },
+          {
+            question: "Describe your process for launching a new feature from ideation to release.",
+            tip: "Walk through each phase: research, requirements, development, testing, launch, and iteration.",
+            keywords: ["research", "requirements", "mvp", "testing", "launch", "feedback", "iterate", "metrics", "stakeholders", "roadmap", "beta"],
+            sampleAnswer: "I start with discovery: user research, competitive analysis, and opportunity sizing to validate the problem. Then I define success metrics and write detailed requirements collaborating with design. I work with engineering on technical feasibility and scope an MVP. During development, I'm available for questions and tradeoff decisions. We beta test with select users, gather feedback, and iterate. For launch, I coordinate marketing messaging, support documentation, and rollout strategy (phased vs full). Post-launch, I monitor metrics closely and plan improvements based on real usage data."
+          },
+          {
+            question: "Tell me about a time you had to say 'no' to a stakeholder request. How did you handle it?",
+            tip: "Show diplomacy, data-driven reasoning, and how you maintained the relationship.",
+            keywords: ["stakeholder", "prioritize", "communicate", "data", "decision", "alternative", "tradeoff", "explain", "align", "relationship", "no"],
+            sampleAnswer: "A sales VP wanted a custom feature for one large prospect. I reviewed the request against our roadmap and analyzed our user data - it would benefit only 2% of users but require 3 months of development. I met with him to understand the full context and urgency. I explained our prioritization framework and showed data on higher-impact features in the pipeline. I proposed an alternative: a workaround using existing features and committed to revisit if more customers requested it. By being transparent about tradeoffs and offering alternatives, we maintained a strong relationship while staying focused on broader impact."
+          },
+          {
+            question: "How do you measure the success of a product feature after launch?",
+            tip: "Discuss both quantitative metrics (KPIs) and qualitative feedback methods.",
+            keywords: ["metrics", "kpi", "success", "adoption", "engagement", "retention", "feedback", "analytics", "goals", "measure", "monitor"],
+            sampleAnswer: "I define success metrics before launch based on the feature's goals. For engagement features: adoption rate, frequency of use, session duration, and feature retention. For conversion features: funnel conversion rates, revenue impact, and time-to-value. For efficiency features: task completion time and support ticket reduction. I set up dashboards to monitor these against pre-defined targets. Equally important is qualitative data - I conduct user interviews, monitor support feedback, and run NPS surveys. I combine quantitative and qualitative insights to understand not just what's happening, but why."
+          },
+          {
+            question: "How do you gather and incorporate user feedback into product decisions?",
+            tip: "Describe multiple feedback channels and how you synthesize and prioritize insights.",
+            keywords: ["feedback", "users", "surveys", "interviews", "data", "iterate", "testing", "research", "insights", "patterns", "synthesis"],
+            sampleAnswer: "I collect feedback through multiple channels: regular user interviews, in-app surveys at key moments, NPS tracking, support ticket analysis, and behavioral analytics. I look for patterns and categorize feedback by theme, frequency, and user segment. I validate assumptions with A/B tests and usability testing. I maintain a feedback repository and review it during roadmap planning. I distinguish between what users say (stated needs) and what they do (revealed needs). I share insights with the team regularly and ensure feedback loops into our prioritization process."
+          }
+        ]
+      },
+      "marketing-manager": {
+        title: "Marketing Manager",
+        description: "Brand strategy, campaign management, and growth marketing",
+        category: "non-technical",
+        icon: "&#128226;",
+        questions: [
+          {
+            question: "Describe a successful marketing campaign you've planned or contributed to.",
+            tip: "Use the STAR method: Situation, Task, Action, Result. Include specific metrics.",
+            keywords: ["campaign", "results", "strategy", "audience", "channels", "metrics", "growth", "conversion", "creative", "roi"],
+            sampleAnswer: "I led a product launch campaign for our mobile app. The challenge was reaching millennials with a limited budget. I developed a strategy focused on Instagram and TikTok with user-generated content themes. I partnered with 10 micro-influencers who genuinely fit our brand. We A/B tested ad creatives weekly and optimized based on performance. Results: 45% increase in app downloads, 2,000 qualified leads, and 25% lower cost-per-acquisition than previous campaigns. The influencer content also provided months of organic reach."
+          },
+          {
+            question: "How do you measure the ROI of marketing activities?",
+            tip: "Discuss attribution models, specific KPIs, and tools you use for measurement.",
+            keywords: ["roi", "metrics", "attribution", "conversion", "cost", "revenue", "tracking", "analytics", "cac", "ltv", "kpi"],
+            sampleAnswer: "I set clear KPIs before launching - these vary by goal: brand awareness (reach, impressions, brand lift), consideration (traffic, engagement, email signups), or conversion (leads, sales, revenue). I use UTM parameters and analytics tools to track the customer journey. For attribution, I consider multi-touch models since customers rarely convert from a single touchpoint. Key metrics include CAC, ROAS, and customer LTV. I build dashboards to monitor performance and report ROI weekly, adjusting budgets based on what's working."
+          },
+          {
+            question: "How would you approach marketing a new product with a limited budget?",
+            tip: "Focus on creative, high-impact, low-cost strategies. Show resourcefulness.",
+            keywords: ["budget", "organic", "social", "content", "targeting", "creative", "partnerships", "community", "referral", "guerrilla"],
+            sampleAnswer: "With limited budget, I'd prioritize high-impact, low-cost tactics. First, deeply understand and narrowly target the ideal customer - spray-and-pray doesn't work with small budgets. Create valuable content marketing and SEO for organic reach. Leverage social media with authentic storytelling and encourage user-generated content. Build partnerships with complementary brands for cross-promotion. Implement a referral program to turn customers into advocates. Test small paid campaigns on one platform, optimize, then scale what works. Focus on one or two channels and dominate rather than spreading thin."
+          },
+          {
+            question: "How do you stay current with marketing trends and changes in consumer behavior?",
+            tip: "Mention specific sources and how you apply new knowledge to your work.",
+            keywords: ["trends", "learning", "industry", "consumers", "research", "adapt", "digital", "social", "newsletters", "testing"],
+            sampleAnswer: "I dedicate time weekly to learning. I follow industry publications like Marketing Week and HubSpot's blog, listen to podcasts like Marketing Over Coffee, and subscribe to newsletters from experts in my niche. I attend virtual conferences and webinars for deeper dives. I monitor competitors and trending content in our space. I regularly review our own analytics to spot shifting patterns. Most importantly, I test new platforms and tactics on smaller campaigns before scaling - direct experimentation teaches more than reading alone."
+          },
+          {
+            question: "How would you handle a marketing campaign that's underperforming?",
+            tip: "Show analytical thinking, quick decision-making, and learning from failure.",
+            keywords: ["analyze", "adjust", "data", "optimize", "test", "learn", "pivot", "improve", "diagnose", "iterate", "troubleshoot"],
+            sampleAnswer: "First, I'd diagnose where the funnel is breaking down - reach, engagement, or conversion. I'd check targeting (are we reaching the right audience?), messaging (is it resonating?), creative (is it compelling?), and landing experience (is conversion easy?). I'd look at benchmarks to set realistic expectations. Then I'd run quick tests - new creative variations, different audiences, or adjusted offers. I communicate transparently with stakeholders about findings and proposed changes. Every underperforming campaign teaches lessons - I document what we learned for future campaigns."
+          }
+        ]
+      },
+      "hr-manager": {
+        title: "HR Manager",
+        description: "Talent acquisition, employee relations, and organizational development",
+        category: "non-technical",
+        icon: "&#128101;",
+        questions: [
+          {
+            question: "How do you approach building a positive company culture?",
+            tip: "Discuss specific initiatives, how you measure culture, and how you involve leadership.",
+            keywords: ["culture", "values", "engagement", "communication", "recognition", "team", "feedback", "inclusive", "morale", "retention"],
+            sampleAnswer: "Culture building starts with clearly defined and lived values - not just posters on walls. I work with leadership to articulate values and ensure they're reflected in decisions, from hiring to promotions. I implement regular feedback mechanisms: engagement surveys, skip-level meetings, and anonymous channels. I create recognition programs celebrating behaviors that exemplify our values. I promote psychological safety where people can speak up. I measure culture through engagement scores, retention rates, and exit interview themes. Culture is everyone's responsibility, but HR can be the catalyst and guardian."
+          },
+          {
+            question: "Describe how you would handle a conflict between two employees.",
+            tip: "Show empathy, fairness, and a structured approach to resolution.",
+            keywords: ["conflict", "listen", "fair", "resolution", "mediate", "understand", "solution", "policy", "neutral", "communicate"],
+            sampleAnswer: "I approach conflicts with curiosity, not judgment. First, I meet each person individually to understand their perspective fully - people need to feel heard. I ask open-ended questions and take notes. Then I bring them together, establishing ground rules for respectful dialogue. I help them focus on the issue and shared goals, not personal attacks. We identify common ground and co-create a resolution. I document the discussion and agreed actions. I follow up within a week to ensure the solution is working. I also look for systemic issues that might have contributed to the conflict."
+          },
+          {
+            question: "How do you ensure fair and unbiased hiring practices?",
+            tip: "Discuss structured interviews, diverse panels, objective criteria, and bias training.",
+            keywords: ["fair", "diverse", "structured", "criteria", "bias", "objective", "inclusive", "process", "training", "blind"],
+            sampleAnswer: "Fairness requires intentional design at every step. I use structured interviews with standardized questions scored against clear, job-related criteria. I implement blind resume screening where possible and write inclusive job descriptions avoiding biased language. I ensure diverse interview panels and train all interviewers on unconscious bias. I post jobs on diverse platforms and partner with organizations reaching underrepresented candidates. I track diversity metrics throughout the funnel and regularly audit our processes. Fair hiring isn't just ethical - it leads to better, more innovative teams."
+          },
+          {
+            question: "What strategies do you use for employee retention?",
+            tip: "Cover compensation, growth opportunities, work environment, and recognition.",
+            keywords: ["retention", "growth", "development", "compensation", "engagement", "feedback", "career", "benefits", "recognition", "balance"],
+            sampleAnswer: "Retention starts before someone even thinks about leaving. I ensure competitive compensation with regular market benchmarking and transparent pay practices. I focus on growth through clear career paths, learning budgets, and internal mobility. I train managers on effective one-on-ones and feedback - most people leave managers, not companies. I promote work-life balance with flexible policies. I implement recognition programs for both results and behaviors. I conduct stay interviews to understand what keeps our best people, not just exit interviews. I analyze turnover data to identify patterns and address root causes proactively."
+          },
+          {
+            question: "How do you handle a situation where an employee's performance is declining?",
+            tip: "Show empathy, clear communication, support, and documentation.",
+            keywords: ["performance", "feedback", "improvement", "support", "plan", "document", "conversation", "goals", "coaching", "pip"],
+            sampleAnswer: "First, I investigate - is this performance or personal/situational? I start with a private, empathetic conversation to understand what's happening. I provide specific, factual feedback on the performance gap without judgment. We collaboratively create an improvement plan with clear, measurable goals, timeline, and support needed - whether training, resources, or adjusted workload. I document everything and schedule regular check-ins. I give genuine encouragement - most people want to succeed. If improvement doesn't happen despite support, I ensure a fair, documented process for next steps. The goal is always recovery, but I'm prepared if that's not possible."
+          }
+        ]
+      },
+      "customer-success": {
+        title: "Customer Success Manager",
+        description: "Client relationships, retention, and customer satisfaction",
+        category: "non-technical",
+        icon: "&#129309;",
+        questions: [
+          {
+            question: "How do you onboard a new customer to ensure their success?",
+            tip: "Describe your structured approach, key milestones, and how you personalize the experience.",
+            keywords: ["onboard", "training", "success", "goals", "adoption", "support", "milestones", "personalize", "checklist", "engagement"],
+            sampleAnswer: "Effective onboarding sets the tone for the entire relationship. I start with a kickoff call to understand their specific goals, success metrics, and timeline. I create a personalized onboarding plan with clear milestones and owners. I conduct tailored training sessions focused on their use cases, not generic features. I set up regular check-ins during the first 30-60-90 days. I proactively identify potential blockers and address them early. I celebrate quick wins to build momentum. I ensure they have easy access to resources and support. The goal is time-to-value - getting them to their first success as quickly as possible."
+          },
+          {
+            question: "Describe how you would handle an unhappy customer threatening to cancel.",
+            tip: "Show empathy, problem-solving skills, and ability to find mutually beneficial solutions.",
+            keywords: ["churn", "retention", "listen", "solution", "empathy", "resolve", "escalate", "value", "save", "relationship"],
+            sampleAnswer: "First, I listen without defensiveness to fully understand their frustration. I acknowledge their concerns genuinely - validation matters. I ask questions to uncover the root cause: is it product issues, service gaps, or unmet expectations? I own any mistakes we've made and explain what we'll do differently. I work to find solutions: training, configuration changes, feature requests, or pricing adjustments if justified. Sometimes bringing in executives shows we take them seriously. I focus on the value we can still provide and create a concrete plan to address their concerns. Even if they leave, I want them to feel heard and respected."
+          },
+          {
+            question: "How do you identify customers at risk of churning before they raise concerns?",
+            tip: "Discuss data signals, health scores, and proactive engagement strategies.",
+            keywords: ["churn", "risk", "signals", "health", "proactive", "engagement", "data", "monitor", "early", "prevent"],
+            sampleAnswer: "I monitor leading indicators: declining product usage, decreased login frequency, support ticket spikes, missed QBR meetings, or stakeholder changes. I build customer health scores combining usage metrics, engagement data, and sentiment signals. I segment customers by health and prioritize outreach to at-risk accounts. I conduct regular business reviews to stay aligned on goals and catch concerns early. I track NPS and CSAT trends. When I see warning signs, I reach out proactively to understand what's happening before it escalates. Prevention is much more effective than reactive firefighting."
+          },
+          {
+            question: "How do you measure and track customer success?",
+            tip: "Discuss both quantitative metrics and qualitative indicators of customer health.",
+            keywords: ["metrics", "nps", "satisfaction", "health", "retention", "adoption", "goals", "kpi", "success", "outcomes"],
+            sampleAnswer: "I track metrics at multiple levels. Outcome metrics: retention rate, expansion revenue, and NPS/CSAT scores. Adoption metrics: product usage, feature adoption, and active users. Engagement metrics: QBR attendance, training completion, and response times. I maintain customer health scores combining these signals. But metrics aren't everything - I also track qualitative indicators: are they achieving their stated goals? Do they reference us as a partner? Would they recommend us? I review these in regular business reviews and document progress toward their success criteria. The ultimate measure is whether customers are achieving the outcomes they purchased us for."
+          },
+          {
+            question: "How do you balance the needs of multiple customers with competing priorities?",
+            tip: "Show organizational skills, prioritization framework, and communication.",
+            keywords: ["prioritize", "organize", "multiple", "time", "urgent", "important", "communicate", "expectations", "delegate", "systems"],
+            sampleAnswer: "I use a systematic approach combining urgency and strategic importance. I categorize tasks: urgent/important (do immediately), important/not urgent (schedule), urgent/not important (delegate if possible), neither (eliminate). I maintain a prioritized account list based on factors like revenue, growth potential, and health score. I block focused time for proactive work versus reactive requests. I set clear expectations with customers on response times. I use templates and playbooks for common situations to be efficient. I communicate transparently when I can't meet a request immediately and provide alternatives. I also know when to escalate or ask for help."
+          }
+        ]
+      },
+      "junior-developer": {
+        title: "Junior Developer",
+        description: "Entry-level programming, learning mindset, and coding fundamentals",
+        category: "fresher",
+        icon: "&#128187;",
+        fresher: true,
+        questions: [
+          {
+            question: "Tell me about a project you've built or contributed to.",
+            tip: "Describe the project's purpose, technologies used, your specific contributions, and what you learned.",
+            keywords: ["project", "built", "code", "technology", "learn", "contribute", "challenge", "solve", "team", "github"],
+            sampleAnswer: "I built a personal expense tracker web app using React and Node.js. It lets users log expenses, categorize them, and view monthly spending charts. I used MongoDB for storage and implemented user authentication with JWT. My biggest challenge was state management - I learned about useContext and eventually refactored to use it. The project taught me full-stack development workflow and the importance of planning before coding. It's on my GitHub with documentation explaining setup and features."
+          },
+          {
+            question: "Explain the difference between let, const, and var in JavaScript.",
+            tip: "Cover scope, hoisting, and reassignment rules with clear examples.",
+            keywords: ["let", "const", "var", "scope", "hoisting", "block", "function", "reassign", "javascript", "declare"],
+            sampleAnswer: "var is function-scoped and hoisted (moved to top of function), which can cause unexpected bugs. let and const are block-scoped (limited to {}) and have a temporal dead zone before declaration. const cannot be reassigned after declaration, making it ideal for values that shouldn't change - though objects/arrays assigned to const can still have their contents modified. let allows reassignment and is good for variables that change, like loop counters. Modern practice: use const by default, let when you need reassignment, and avoid var."
+          },
+          {
+            question: "How do you approach debugging when your code isn't working?",
+            tip: "Describe a systematic approach: understanding the error, isolating the issue, testing solutions.",
+            keywords: ["debug", "error", "console", "systematic", "isolate", "test", "understand", "breakpoint", "google", "stack"],
+            sampleAnswer: "I follow a systematic approach. First, I read the error message carefully - it usually points to the issue. I use console.log to trace execution and check variable values at different points. For complex issues, I use debugger breakpoints to step through code. I isolate the problem by commenting out code sections until I find where it breaks. I search the error message and check Stack Overflow. I try to reproduce the issue consistently. I also take breaks - sometimes fresh eyes catch what I missed. Once solved, I try to understand why it happened to avoid similar issues."
+          },
+          {
+            question: "What is responsive web design and how do you implement it?",
+            tip: "Explain the concept and mention techniques like media queries, flexbox, and mobile-first approach.",
+            keywords: ["responsive", "mobile", "media", "queries", "flexbox", "grid", "viewport", "breakpoint", "design", "adapt"],
+            sampleAnswer: "Responsive design means websites adapt to different screen sizes - phones, tablets, desktops. I implement it using: 1) Flexible layouts with CSS Grid and Flexbox that adjust based on container size. 2) Media queries to apply different styles at breakpoints (like @media (min-width: 768px)). 3) Relative units (%, rem, vh) instead of fixed pixels. 4) Mobile-first approach - starting with mobile styles and adding complexity for larger screens. 5) Responsive images with srcset. I test on actual devices, not just browser resizing, to catch real-world issues."
+          },
+          {
+            question: "How do you approach learning a new technology or framework?",
+            tip: "Show your learning process, resources you use, and how you apply new knowledge.",
+            keywords: ["learn", "practice", "documentation", "tutorial", "project", "hands-on", "build", "understand", "resources", "curious"],
+            sampleAnswer: "I start with official documentation to understand core concepts and philosophy - this gives the right mental model. Then I follow a tutorial to see it in action, but I don't just copy-paste - I type everything to build muscle memory. Next, I build a small personal project to apply what I learned and encounter real problems. I keep notes on key concepts and gotchas. I join communities (Discord, Reddit) to learn from others' experiences. I practice consistently rather than cramming. When stuck, I try to solve it myself first before searching for solutions - the struggle is where learning happens."
+          }
+        ]
+      },
+      "sales-associate": {
+        title: "Sales Associate",
+        description: "Customer service, product knowledge, and sales fundamentals",
+        category: "fresher",
+        icon: "&#128176;",
+        fresher: true,
+        questions: [
+          {
+            question: "Why do you want to work in sales?",
+            tip: "Show enthusiasm, relevant personality traits, and understanding of what sales involves.",
+            keywords: ["people", "help", "challenge", "goals", "communication", "customer", "grow", "reward", "motivated", "relationship"],
+            sampleAnswer: "I'm drawn to sales because I genuinely enjoy connecting with people and understanding their needs. I find it rewarding to help someone find the right solution to their problem. I thrive in goal-oriented environments where my effort directly impacts results. I'm competitive but in a healthy way - I want to exceed targets and grow my skills. I've seen how great salespeople build trust and long-term relationships, not just close deals. I'm excited by the combination of communication skills, product knowledge, and problem-solving that sales requires."
+          },
+          {
+            question: "How would you handle a customer who is unsure about making a purchase?",
+            tip: "Show patience, questioning skills, and ability to address concerns without being pushy.",
+            keywords: ["listen", "questions", "concerns", "understand", "patient", "help", "value", "needs", "trust", "options"],
+            sampleAnswer: "First, I'd ask open-ended questions to understand their hesitation - is it budget, timing, uncertainty about fit, or something else? I'd listen carefully without interrupting. Once I understand their concerns, I'd address them specifically. If it's budget, I might discuss financing options or highlight long-term value. If it's uncertainty, I'd share relevant features or let them try the product. I never pressure - that backfires. I'd provide information they need to make a confident decision. Sometimes the right answer is 'take time to think' - that builds trust for future purchases."
+          },
+          {
+            question: "Describe a time you provided excellent customer service.",
+            tip: "Use a specific example showing empathy, initiative, and going above expectations.",
+            keywords: ["customer", "service", "help", "problem", "solution", "extra", "satisfied", "experience", "initiative", "above"],
+            sampleAnswer: "At my campus bookstore job, a student came in stressed because a required textbook was out of stock before a major exam. Instead of just saying 'sorry, we're out,' I called other campus locations and found one copy at the library annex. I offered to hold it for her while she finished her current class. I also helped her find digital resources that covered the same material as backup. She was so relieved and thankful - she even mentioned it to my manager. It showed me that good service means taking ownership of the customer's problem, not just answering their question."
+          },
+          {
+            question: "How do you stay motivated when facing rejection or a slow sales day?",
+            tip: "Show resilience, positive attitude, and practical strategies for staying productive.",
+            keywords: ["motivated", "positive", "resilient", "learn", "improve", "attitude", "goals", "energy", "rejection", "bounce"],
+            sampleAnswer: "I view rejection as information, not failure - every 'no' teaches me something. I focus on what I can control: my attitude, effort, and approach. On slow days, I stay productive by organizing, learning product details, or practicing my pitch. I set small daily goals beyond just sales: great conversations, problems solved, things learned. I remember that sales is a numbers game - some days are slow, but consistency wins over time. I stay positive with coworkers rather than spreading negativity. I also reflect on what went well, not just what didn't, to maintain confidence."
+          },
+          {
+            question: "What would you do if you didn't know the answer to a customer's question?",
+            tip: "Show honesty, resourcefulness, and commitment to follow through.",
+            keywords: ["honest", "learn", "find", "follow", "research", "help", "colleague", "trust", "answer", "resource"],
+            sampleAnswer: "I'd be honest rather than guess - customers appreciate authenticity and trust matters more than seeming perfect. I'd say something like, 'That's a great question - I want to make sure I give you accurate information. Let me find out for you.' I'd check available resources, ask a colleague or supervisor, or offer to research and follow up. I'd make sure to actually follow through - nothing damages trust like a broken promise. Afterward, I'd make note of the question so I know the answer next time. Every question I don't know is an opportunity to learn."
+          }
+        ]
+      },
+      "content-writer": {
+        title: "Content Writer",
+        description: "Writing skills, creativity, and digital content creation",
+        category: "fresher",
+        icon: "&#9999;",
+        fresher: true,
+        questions: [
+          {
+            question: "Tell me about your writing experience and the types of content you've created.",
+            tip: "Describe different formats (blogs, social, academic) and highlight your range and enthusiasm.",
+            keywords: ["writing", "content", "blog", "articles", "creative", "portfolio", "style", "audience", "experience", "published"],
+            sampleAnswer: "I've written across multiple formats. For my university blog, I wrote articles on student life and career advice, averaging 1,000+ reads per post. I've created social media content for a student organization, focusing on engaging captions and thread-style storytelling. I've written academic papers requiring research and clear argumentation. I also maintain a personal Medium blog on technology topics I'm passionate about. I enjoy adapting my voice for different audiences - professional for LinkedIn, conversational for Instagram, informative for blogs. My portfolio demonstrates this range."
+          },
+          {
+            question: "How do you approach writing content for a topic you're not familiar with?",
+            tip: "Describe your research process, fact-checking, and how you build expertise quickly.",
+            keywords: ["research", "learn", "sources", "understand", "credible", "expert", "questions", "accurate", "verify", "deep"],
+            sampleAnswer: "I start with broad research to understand the landscape - Wikipedia for overview, then dive into credible sources like industry publications, research papers, and expert blogs. I identify key concepts and terminology. I look for original sources and expert interviews rather than rehashed content. I make notes of questions that arise and find answers. If possible, I talk to subject matter experts or people with firsthand experience. I verify facts from multiple sources. I write from the perspective of explaining to someone at my initial knowledge level. I always fact-check before publishing."
+          },
+          {
+            question: "How do you tailor your writing for different audiences?",
+            tip: "Show understanding of audience analysis and how it shapes tone, vocabulary, and content.",
+            keywords: ["audience", "tone", "adapt", "style", "understand", "reader", "persona", "voice", "adjust", "appropriate"],
+            sampleAnswer: "I start by understanding who I'm writing for: their knowledge level, interests, pain points, and goals. For technical audiences, I use industry terminology and go deeper on specifics. For general audiences, I use analogies and simpler language without being condescending. For executives, I lead with key takeaways and business impact. I consider the platform - LinkedIn is professional, Twitter needs punchy brevity, blogs allow exploration. I match tone to brand voice: playful for a casual brand, authoritative for B2B. I always ask: what does this reader need from this content?"
+          },
+          {
+            question: "How do you handle writer's block or tight deadlines?",
+            tip: "Show practical strategies for staying productive and managing creative challenges.",
+            keywords: ["deadline", "block", "strategy", "productive", "outline", "draft", "focus", "manage", "organize", "pressure"],
+            sampleAnswer: "For writer's block, I have several strategies: I start with an outline to create structure before worrying about perfect sentences. I write a messy first draft without self-editing - getting something on the page is the hardest part. I change environments or take a short walk to reset. I read related content to spark ideas. I talk through my ideas out loud. For tight deadlines, I plan backwards from the deadline with buffer time. I break the project into smaller tasks with mini-deadlines. I communicate proactively if I foresee issues. I save perfectionism for editing - first, I get it done."
+          },
+          {
+            question: "What role does SEO play in content writing, and how do you approach it?",
+            tip: "Show awareness of search optimization while maintaining quality and readability.",
+            keywords: ["seo", "keywords", "search", "optimize", "rank", "traffic", "organic", "quality", "google", "title"],
+            sampleAnswer: "SEO helps content reach the right audience through search. I research keywords to understand what people are actually searching for, using tools like Google Keyword Planner or Ubersuggest. I incorporate keywords naturally in titles, headings, and throughout content - never keyword stuffing. I write compelling meta descriptions that encourage clicks. I structure content with clear headings for both readers and search engines. I focus on search intent: what is the person actually trying to accomplish? Most importantly, I prioritize quality - search engines increasingly reward helpful, well-written content over gaming the algorithm."
+          }
+        ]
+      }
+    };
+
+    // State
+    let currentUser = null;
+    let selectedRole = null;
+    let currentQuestionIndex = 0;
+    let answers = [];
+    let feedbackResults = [];
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedAccounts();
+      checkExistingSession();
+      renderRoles();
+      setupEventListeners();
+    });
+
+    // Auth Functions
+    function loadSavedAccounts() {
+      const accounts = getSavedAccounts();
+      const section = document.getElementById('savedAccountsSection');
+      const list = document.getElementById('savedAccountsList');
+      
+      if (accounts.length > 0) {
+        section.style.display = 'block';
+        list.innerHTML = accounts.map(acc => `
+          <div class="saved-account-item" onclick="quickLogin('${acc.email}')">
+            <div class="saved-account-avatar">${getInitials(acc.name)}</div>
+            <div class="saved-account-info">
+              <div class="saved-account-name">${acc.name}</div>
+              <div class="saved-account-email">${acc.email}</div>
+            </div>
+            <button class="saved-account-remove" onclick="event.stopPropagation(); removeSavedAccount('${acc.email}')">&times;</button>
+          </div>
+        `).join('');
+      } else {
+        section.style.display = 'none';
+      }
+    }
+
+    function getSavedAccounts() {
+      return JSON.parse(localStorage.getItem('interviewpro_accounts') || '[]');
+    }
+
+    function saveAccount(user) {
+      const accounts = getSavedAccounts();
+      const existingIndex = accounts.findIndex(a => a.email === user.email);
+      if (existingIndex >= 0) {
+        accounts[existingIndex] = user;
+      } else {
+        accounts.unshift(user);
+      }
+      // Keep only last 5 accounts
+      localStorage.setItem('interviewpro_accounts', JSON.stringify(accounts.slice(0, 5)));
+    }
+
+    function removeSavedAccount(email) {
+      const accounts = getSavedAccounts().filter(a => a.email !== email);
+      localStorage.setItem('interviewpro_accounts', JSON.stringify(accounts));
+      loadSavedAccounts();
+    }
+
+    function quickLogin(email) {
+      const accounts = getSavedAccounts();
+      const account = accounts.find(a => a.email === email);
+      if (account) {
+        document.getElementById('loginEmail').value = email;
+        document.getElementById('loginPassword').focus();
+        showSuccess('Welcome back, ' + account.name + '! Enter your password to continue.');
+      }
+    }
+
+    function checkExistingSession() {
+      const session = localStorage.getItem('interviewpro_session');
+      if (session) {
+        currentUser = JSON.parse(session);
+        showMainApp();
+      }
+    }
+
+    function showAuthForm(type) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      document.querySelector(`.auth-tab:nth-child(${type === 'login' ? 1 : 2})`).classList.add('active');
+      document.getElementById(`${type}Form`).classList.add('active');
+      hideMessages();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      if (!email || !password) {
+        showError('Please fill in all fields');
+        return;
+      }
+
+      // Check saved accounts
+      const accounts = getSavedAccounts();
+      const existingAccount = accounts.find(a => a.email === email);
+      
+      if (existingAccount) {
+        currentUser = existingAccount;
+      } else {
+        // Create basic user for new login
+        currentUser = {
+          name: email.split('@')[0],
+          email: email
+        };
+      }
+      
+      localStorage.setItem('interviewpro_session', JSON.stringify(currentUser));
+      saveAccount(currentUser);
+      showMainApp();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      
+      if (!name || !email || !password) {
+        showError('Please fill in all fields');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('Password must be at least 6 characters');
+        return;
+      }
+
+      currentUser = { name, email };
+      localStorage.setItem('interviewpro_session', JSON.stringify(currentUser));
+      saveAccount(currentUser);
+      showSuccess('Account created successfully!');
+      setTimeout(() => showMainApp(), 500);
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('interviewpro_session');
+      currentUser = null;
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      loadSavedAccounts();
+      toggleDropdown(true);
+    }
+
+    function showMainApp() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('userAvatar').textContent = getInitials(currentUser.name);
+      document.getElementById('dropdownUserName').textContent = currentUser.name;
+    }
+
+    function toggleDropdown(forceClose = false) {
+      const menu = document.getElementById('dropdownMenu');
+      if (forceClose) {
+        menu.classList.remove('show');
+      } else {
+        menu.classList.toggle('show');
+      }
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.user-dropdown')) {
+        toggleDropdown(true);
+      }
+    });
+
+    function showError(message) {
+      const error = document.getElementById('authError');
+      const success = document.getElementById('authSuccess');
+      error.textContent = message;
+      error.style.display = 'block';
+      success.style.display = 'none';
+    }
+
+    function showSuccess(message) {
+      const error = document.getElementById('authError');
+      const success = document.getElementById('authSuccess');
+      success.textContent = message;
+      success.style.display = 'block';
+      error.style.display = 'none';
+    }
+
+    function hideMessages() {
+      document.getElementById('authError').style.display = 'none';
+      document.getElementById('authSuccess').style.display = 'none';
+    }
+
+    function getInitials(name) {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    // Role Selection
+    function renderRoles() {
+      const technical = document.getElementById('technicalRoles');
+      const nonTechnical = document.getElementById('nonTechnicalRoles');
+      const fresher = document.getElementById('fresherRoles');
+      
+      Object.entries(interviewData).forEach(([id, role]) => {
+        const card = createRoleCard(id, role);
+        if (role.category === 'technical') {
+          technical.appendChild(card);
+        } else if (role.category === 'non-technical') {
+          nonTechnical.appendChild(card);
+        } else if (role.category === 'fresher') {
+          fresher.appendChild(card);
+        }
+      });
+    }
+
+    function createRoleCard(id, role) {
+      const div = document.createElement('div');
+      div.className = 'role-card';
+      div.onclick = () => selectRole(id);
+      div.innerHTML = `
+        <div class="role-card-content">
+          <div class="role-header">
+            <div class="role-icon">${role.icon}</div>
+            ${role.fresher ? '<span class="fresher-badge">&#127891; Fresher Friendly</span>' : ''}
+          </div>
+          <h3>${role.title}</h3>
+          <p>${role.description}</p>
+          <span class="role-questions-count">
+            <span>&#128221;</span> ${role.questions.length} questions
+          </span>
+        </div>
+      `;
+      return div;
+    }
+
+    function selectRole(roleId) {
+      selectedRole = roleId;
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      document.getElementById('startBtn').disabled = false;
+    }
+
+    // Interview Session
+    function startInterview() {
+      if (!selectedRole) return;
+      
+      currentQuestionIndex = 0;
+      answers = new Array(interviewData[selectedRole].questions.length).fill('');
+      feedbackResults = new Array(interviewData[selectedRole].questions.length).fill(null);
+      
+      document.getElementById('roleSelection').style.display = 'none';
+      document.getElementById('interviewSession').classList.add('active');
+      document.getElementById('resultsScreen').classList.remove('active');
+      
+      const role = interviewData[selectedRole];
+      document.getElementById('currentRoleIcon').innerHTML = role.icon;
+      document.getElementById('currentRoleName').textContent = role.title;
+      
+      renderQuestion();
+      renderProgress();
+      renderQuestionDots();
+    }
+
+    function renderQuestion() {
+      const role = interviewData[selectedRole];
+      const question = role.questions[currentQuestionIndex];
+      
+      document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+      document.getElementById('questionText').textContent = question.question;
+      document.getElementById('questionTip').textContent = question.tip;
+      document.getElementById('answerInput').value = answers[currentQuestionIndex];
+      document.getElementById('charCount').textContent = answers[currentQuestionIndex].length;
+      document.getElementById('progressText').textContent = `${currentQuestionIndex + 1} of ${role.questions.length}`;
+      
+      // Reset feedback display
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.remove('show', 'feedback-good', 'feedback-improve', 'feedback-unclear');
+      document.getElementById('suggestedAnswer').style.display = 'none';
+      document.getElementById('retryBtn').style.display = 'none';
+      
+      // Show previous feedback if exists
+      if (feedbackResults[currentQuestionIndex]) {
+        displayFeedback(feedbackResults[currentQuestionIndex]);
+      }
+      
+      updateNavButtons();
+    }
+
+    function renderProgress() {
+      const role = interviewData[selectedRole];
+      const container = document.getElementById('progressBar');
+      container.innerHTML = '';
+      
+      role.questions.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'progress-dot';
+        if (index === currentQuestionIndex) dot.classList.add('current');
+        if (feedbackResults[index]) {
+          dot.classList.add(`completed-${feedbackResults[index].type}`);
+        }
+        container.appendChild(dot);
+      });
+    }
+
+    function renderQuestionDots() {
+      const role = interviewData[selectedRole];
+      const container = document.getElementById('questionDots');
+      container.innerHTML = '';
+      
+      role.questions.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'question-dot';
+        dot.textContent = index + 1;
+        if (index === currentQuestionIndex) dot.classList.add('current');
+        if (feedbackResults[index]) {
+          dot.classList.add(`answered-${feedbackResults[index].type}`);
+        }
+        dot.onclick = () => goToQuestion(index);
+        container.appendChild(dot);
+      });
+    }
+
+    function updateNavButtons() {
+      const role = interviewData[selectedRole];
+      document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+      document.getElementById('nextBtn').disabled = currentQuestionIndex === role.questions.length - 1;
+    }
+
+    function goToQuestion(index) {
+      answers[currentQuestionIndex] = document.getElementById('answerInput').value;
+      currentQuestionIndex = index;
+      renderQuestion();
+      renderProgress();
+      renderQuestionDots();
+    }
+
+    function nextQuestion() {
+      const role = interviewData[selectedRole];
+      if (currentQuestionIndex < role.questions.length - 1) {
+        goToQuestion(currentQuestionIndex + 1);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        goToQuestion(currentQuestionIndex - 1);
+      }
+    }
+
+    function goBackToRoles() {
+      document.getElementById('roleSelection').style.display = 'block';
+      document.getElementById('interviewSession').classList.remove('active');
+    }
+
+    // Answer Evaluation
+    function submitAnswer() {
+      const answer = document.getElementById('answerInput').value.trim();
+      
+      if (answer.length < 20) {
+        alert('Please provide a more detailed answer (at least 20 characters).');
+        return;
+      }
+      
+      answers[currentQuestionIndex] = answer;
+      const feedback = evaluateAnswer(answer);
+      feedbackResults[currentQuestionIndex] = feedback;
+      
+      displayFeedback(feedback);
+      renderProgress();
+      renderQuestionDots();
+    }
+
+    function evaluateAnswer(answer) {
+      const role = interviewData[selectedRole];
+      const question = role.questions[currentQuestionIndex];
+      const keywords = question.keywords;
+      
+      const answerLower = answer.toLowerCase();
+      const wordCount = answer.split(/\s+/).length;
+      
+      let keywordMatches = 0;
+      keywords.forEach(keyword => {
+        if (answerLower.includes(keyword.toLowerCase())) {
+          keywordMatches++;
+        }
+      });
+      
+      const keywordScore = keywordMatches / keywords.length;
+      const lengthScore = Math.min(wordCount / 80, 1);
+      const totalScore = (keywordScore * 0.6) + (lengthScore * 0.4);
+      
+      let type, title, text;
+      
+      if (totalScore >= 0.5 && wordCount >= 50) {
+        type = 'good';
+        title = '&#10003; Excellent Answer!';
+        text = `Great job! You covered ${keywordMatches} key concepts and provided a detailed response. Your answer demonstrates strong understanding of this topic.`;
+      } else if (totalScore >= 0.25 || wordCount >= 30) {
+        type = 'improve';
+        title = '&#128161; Good Start - Can Be Stronger';
+        text = `You're on the right track with ${keywordMatches} key concepts mentioned. Consider adding more specific examples and expanding on your points to make your answer more compelling.`;
+      } else {
+        type = 'unclear';
+        title = '&#128218; Needs More Development';
+        text = `Your answer could benefit from more detail and specific examples. Review the sample answer below for guidance on structuring a comprehensive response.`;
+      }
+      
+      return {
+        type,
+        title,
+        text,
+        sampleAnswer: question.sampleAnswer,
+        showSample: type !== 'good'
+      };
+    }
+
+    function displayFeedback(feedback) {
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.remove('feedback-good', 'feedback-improve', 'feedback-unclear');
+      feedbackBox.classList.add('show', `feedback-${feedback.type}`);
+      
+      document.getElementById('feedbackTitle').innerHTML = feedback.title;
+      document.getElementById('feedbackText').textContent = feedback.text;
+      
+      const encouragementList = encouragements[feedback.type];
+      const randomEncouragement = encouragementList[Math.floor(Math.random() * encouragementList.length)];
+      document.getElementById('encouragementText').textContent = randomEncouragement;
+      
+      if (feedback.showSample) {
+        document.getElementById('suggestedAnswer').style.display = 'block';
+        document.getElementById('sampleAnswerText').textContent = feedback.sampleAnswer;
+      } else {
+        document.getElementById('suggestedAnswer').style.display = 'none';
+      }
+      
+      document.getElementById('retryBtn').style.display = 'inline-flex';
+    }
+
+    function retryAnswer() {
+      document.getElementById('answerInput').value = '';
+      document.getElementById('answerInput').focus();
+      document.getElementById('charCount').textContent = '0';
+      document.getElementById('feedbackBox').classList.remove('show');
+      document.getElementById('retryBtn').style.display = 'none';
+      feedbackResults[currentQuestionIndex] = null;
+      answers[currentQuestionIndex] = '';
+      renderProgress();
+      renderQuestionDots();
+    }
+
+    // Results
+    function showResults() {
+      // Save current answer
+      answers[currentQuestionIndex] = document.getElementById('answerInput').value;
+      
+      document.getElementById('interviewSession').classList.remove('active');
+      document.getElementById('resultsScreen').classList.add('active');
+      
+      let good = 0, improve = 0, unclear = 0;
+      feedbackResults.forEach(f => {
+        if (f) {
+          if (f.type === 'good') good++;
+          else if (f.type === 'improve') improve++;
+          else unclear++;
+        } else {
+          unclear++;
+        }
+      });
+      
+      document.getElementById('goodCount').textContent = good;
+      document.getElementById('improveCount').textContent = improve;
+      document.getElementById('unclearCount').textContent = unclear;
+      
+      const summary = document.getElementById('resultsSummary');
+      const role = interviewData[selectedRole];
+      
+      let summaryHTML = '<h4>Question Summary</h4>';
+      role.questions.forEach((q, index) => {
+        const result = feedbackResults[index];
+        const status = result ? result.type : 'unclear';
+        const statusText = status === 'good' ? 'Good' : status === 'improve' ? 'Improve' : 'Unclear';
+        summaryHTML += `
+          <div class="result-item">
+            <span class="result-question">${index + 1}. ${q.question.substring(0, 60)}...</span>
+            <span class="result-status ${status}">${statusText}</span>
+          </div>
+        `;
+      });
+      summary.innerHTML = summaryHTML;
+    }
+
+    function reviewAnswers() {
+      currentQuestionIndex = 0;
+      document.getElementById('resultsScreen').classList.remove('active');
+      document.getElementById('interviewSession').classList.add('active');
+      renderQuestion();
+      renderProgress();
+      renderQuestionDots();
+    }
+
+    function restartPractice() {
+      selectedRole = null;
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('selected'));
+      document.getElementById('startBtn').disabled = true;
+      document.getElementById('resultsScreen').classList.remove('active');
+      document.getElementById('roleSelection').style.display = 'block';
+    }
+
+    // Event Listeners
+    function setupEventListeners() {
+      document.getElementById('startBtn').onclick = startInterview;
+      document.getElementById('submitBtn').onclick = submitAnswer;
+      document.getElementById('retryBtn').onclick = retryAnswer;
+      document.getElementById('nextBtn').onclick = nextQuestion;
+      document.getElementById('prevBtn').onclick = prevQuestion;
+      document.getElementById('finishBtn').onclick = showResults;
+      document.getElementById('reviewBtn').onclick = reviewAnswers;
+      document.getElementById('restartBtn').onclick = restartPractice;
+      
+      document.getElementById('answerInput').addEventListener('input', (e) => {
+        document.getElementById('charCount').textContent = e.target.value.length;
+      });
+    }
+  </script>
+</body>
+</html>
